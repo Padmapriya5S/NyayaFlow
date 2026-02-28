@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NyayaFlow ⚖️
 
-## Getting Started
+**NyayaFlow** is an AI-powered judicial assistant and courtroom management platform designed specifically for Indian District Courts. It provides real-time transcription, intelligent legal analysis, contradiction detection, and automated draft order generation to streamline courtroom proceedings.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Real-Time Court Transcription**: Continuous, offline-capable microphone transcription using the Web Speech API (supports English and Hindi mixed speech).
+- **AI Legal Analysis**: Analyzes courtroom dialogues using advanced LLMs (Gemini API / Local Ollama) to generate instant summaries, judicial notes, and procedural flags.
+- **Smart Observations Engine**: Automatically detects contradictions, evidence mismatches, and hostile witness behavior, saving them as interactive alerts for the presiding officer.
+- **Automated Draft Orders**: Generates structured, formal draft court orders based on the session's transcript and legal context.
+- **Spatial UI**: A modern, clean, and distraction-free dashboard tailored for fast-paced courtroom environments.
+- **Hardware Metrics Tracking**: Real-time monitoring of inference latency, LLM model status, and token counts.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework**: Next.js 14 (React)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Database**: Prisma ORM with SQLite (for local, offline-first storage)
+- **AI/LLM**: Google Gemini AP / Local Ollama (Phi/Llama3) architecture
+- **Speech-to-Text**: Browser-native Web Speech API
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚙️ Getting Started
 
-## Learn More
+### Prerequisites
+- Node.js 18+
+- npm or yarn
 
-To learn more about Next.js, take a look at the following resources:
+### Installation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/NyayaFlow.git
+   cd NyayaFlow
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+3. **Database Setup:**
+   Run Prisma migrations to set up the local SQLite database.
+   ```bash
+   npx prisma db push
+   npx prisma generate
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. **Environment Variables:**
+   Create a `.env` file in the root directory and add your API keys:
+   ```env
+   # Add your Gemini API key here
+   GEMINI_API_KEY="your_api_key_here"
+   # Optional: If running Ollama locally
+   OLLAMA_URL="http://localhost:11434"
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5. **Run the Development Server:**
+   ```bash
+   npm run dev
+   ```
+
+6. Open [http://localhost:3000](http://localhost:3000) in your browser (preferably Chrome or Edge for full Web Speech API support).
+
+## 📄 License
+This project is licensed under the MIT License.
