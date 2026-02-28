@@ -5,11 +5,11 @@
 ## 🚀 Features
 
 - **Real-Time Court Transcription**: Continuous, offline-capable microphone transcription using the Web Speech API (supports English and Hindi mixed speech).
-- **AI Legal Analysis**: Analyzes courtroom dialogues using advanced LLMs (Gemini API / Local Ollama) to generate instant summaries, judicial notes, and procedural flags.
+- **AI Legal Analysis**: Analyzes courtroom dialogues using advanced LLMs (slm) to generate instant summaries, judicial notes, and procedural flags.
 - **Smart Observations Engine**: Automatically detects contradictions, evidence mismatches, and hostile witness behavior, saving them as interactive alerts for the presiding officer.
 - **Automated Draft Orders**: Generates structured, formal draft court orders based on the session's transcript and legal context.
 - **Spatial UI**: A modern, clean, and distraction-free dashboard tailored for fast-paced courtroom environments.
-- **Hardware Metrics Tracking**: Real-time monitoring of inference latency, LLM model status, and token counts.
+- **Hardware Metrics Tracking**: Real-time monitoring of inference latency, SLM model status, and token counts.
 
 ## 🛠️ Tech Stack
 
@@ -17,7 +17,7 @@
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
 - **Database**: Prisma ORM with SQLite (for local, offline-first storage)
-- **AI/LLM**: Google Gemini AP / Local Ollama (Phi/Llama3) architecture
+- **AI/LLM**: SLM
 - **Speech-to-Text**: Browser-native Web Speech API
 
 ## ⚙️ Getting Started
@@ -48,11 +48,8 @@
 
 4. **Environment Variables:**
    Create a `.env` file in the root directory and add your API keys:
-   ```env
-   # Add your Gemini API key here
-   GEMINI_API_KEY="your_api_key_here"
-   # Optional: If running Ollama locally
-   OLLAMA_URL="http://localhost:11434"
+   ```
+  http://localhost:11434"
    ```
 
 5. **Run the Development Server:**
