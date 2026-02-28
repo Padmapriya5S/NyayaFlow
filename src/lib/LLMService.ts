@@ -6,7 +6,7 @@
 
 import { GoogleGenAI } from '@google/genai';
 
-const apiKey = 'AIzaSyD8yQZSuvy0eUTzYysELUqwz8R56Nzr1tw';
+const apiKey = 'xxx';
 const ai = new GoogleGenAI({ apiKey });
 
 export interface LLMInferenceResult {
