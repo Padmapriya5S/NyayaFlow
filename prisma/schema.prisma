@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Session {
+  id          String    @id @default(cuid())
+  caseNumber  String
+  judgeName   String
+  courtRoom   String    @default("Courtroom No. 3")
+  district    String    @default("Patiala House Courts, New Delhi")
+  startTime   DateTime  @default(now())
+  endTime     DateTime?
+  status      String    @default("ACTIVE")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  transcripts Transcript[]
+  alerts      Alert[]
+  draftOrders DraftOrder[]
+  auditLogs   AuditLog[]
+}
+
+model Transcript {
+  id                String   @id @default(cuid())
+  sessionId         String
+  timestamp         DateTime @default(now())
+  speaker           String
+  speakerRole       String   @default("WITNESS")
+  text              String
+  language          String   @default("en")
+  contradictionFlag Boolean  @default(false)
+  confidenceScore   Float    @default(0.0)
+  tokenCount        Int      @default(0)
+  createdAt         DateTime @default(now())
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model Alert {
+  id                   String    @id @default(cuid())
+  sessionId            String
+  type                 String
+  severity             String    @default("MEDIUM")
+  confidence           Float
+  explanation          String
+  legalReference       String?
+  relatedTranscriptIds String
+  resolved             Boolean   @default(false)
+  resolvedAt           DateTime?
+  createdAt            DateTime  @default(now())
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model DraftOrder {
+  id          String    @id @default(cuid())
+  sessionId   String
+  title       String
+  content     String
+  version     Int       @default(1)
+  status      String    @default("DRAFT")
+  reviewedBy  String?
+  reviewedAt  DateTime?
+  tokenCount  Int       @default(0)
+  inferenceMs Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  sessionId String?
+  action    String
+  actor     String   @default("SYSTEM")
+  details   String
+  ipAddress String   @default("127.0.0.1")
+  createdAt DateTime @default(now())
+
+  session Session? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+}
+
+model SystemMetric {
+  id               String   @id @default(cuid())
+  npuUtilization   Float
+  cpuUsage         Float
+  memoryUsage      Float
+  inferenceLatency Float
+  activeSession    String?
+  modelVersion     String   @default("NyayaMind-v2.1-INT8")
+  createdAt        DateTime @default(now())
+}

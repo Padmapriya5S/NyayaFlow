@@ -1,0 +1,23 @@
+import { PrismaClient } from '@/generated/prisma';
+import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
+import path from 'path';
+
+// Prisma v7: Connection URL must be passed via a driver adapter, not schema.prisma
+// Using better-sqlite3 adapter for local SQLite
+
+function createPrismaClient() {
+  const dbPath = path.resolve(process.cwd(), 'prisma', 'dev.db');
+  const adapter = new PrismaBetterSqlite3({ url: `file:${dbPath}` });
+  return new PrismaClient({
+    adapter,
+    log: ['error'],
+  });
+}
+
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined;
+};
+
+export const prisma = globalForPrisma.prisma ?? createPrismaClient();
+
+if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
